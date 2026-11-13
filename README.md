@@ -1,8 +1,30 @@
+<div align="center">
+
 # Tracera
 
-Tracera is an evidence-backed engineering workspace that goes from a bug signal to a reviewed fix. Show it a bug report, a screenshot, a screen recording, or a meeting transcript and it indexes the repository into a versioned code graph, investigates the code with cited hypotheses, proposes a patch, reproduces the bug and verifies that exact patch in a Docker sandbox, and puts the diff and the evidence in front of a person to review.
+### From a bug report to a reviewed fix, with the evidence attached
 
-Tracera is decision support, not an oracle. A generated explanation is not a confirmed root cause, and a generated patch is not a verified fix. Every record says whether it was observed, reported, or inferred, models only propose, and a result is called verified only when the stored sandbox run says so. Inference runs on Meta's Muse models: Muse Spark 1.3 for reasoning and vision, Muse Wonder for escalation, and SAM 3.1 for locating elements in screenshots.
+Tracera is an evidence-backed engineering workspace that goes from a bug signal to a reviewed fix. Show it a bug report, a screenshot, a screen recording, or a meeting transcript and it indexes the repository into a versioned code graph, investigates the code with cited hypotheses, proposes a patch, reproduces the bug and tests that exact patch in a Docker sandbox, and puts the diff and the evidence in front of a person to review. A result is called verified only when a stored sandbox run says so, and nothing touches your repository until you authorize each step.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
+[![Node.js 24](https://img.shields.io/badge/node-24-5FA04E.svg?logo=nodedotjs&logoColor=white)](package.json)
+[![TypeScript 7](https://img.shields.io/badge/TypeScript-7-3178C6.svg?logo=typescript&logoColor=white)](package.json)
+[![React 19](https://img.shields.io/badge/React-19-087EA4.svg?logo=react&logoColor=white)](apps/web/package.json)
+[![Fastify 5](https://img.shields.io/badge/Fastify-5-000000.svg?logo=fastify&logoColor=white)](apps/server/package.json)
+[![PostgreSQL 17](https://img.shields.io/badge/PostgreSQL-17-4169E1.svg?logo=postgresql&logoColor=white)](docker-compose.yml)
+[![Docker sandbox](https://img.shields.io/badge/sandbox-Docker-2496ED.svg?logo=docker&logoColor=white)](#reproduction-in-the-sandbox)
+[![MCP server](https://img.shields.io/badge/MCP-server-6E56CF.svg)](#mcp-server)
+[![Chrome extension](https://img.shields.io/badge/Chrome%20extension-Manifest%20V3-4285F4.svg?logo=googlechrome&logoColor=white)](#chrome-extension)
+[![Meta Muse and SAM](https://img.shields.io/badge/AI-Meta%20Muse%20%2B%20SAM%203.1-0467DF.svg?logo=meta&logoColor=white)](#meta-models-and-the-model-gateway)
+[![Verified only by a sandbox run](https://img.shields.io/badge/verified-only%20by%20a%20sandbox%20run-C2410C.svg)](#reading-the-results-evidence-and-outcomes)
+
+[Live demo](https://tracera-gules.vercel.app) · [Judge login](#live-deployment) · [Film](#walkthrough-video) · [Why we built it](#the-problem) · [How a bug flows](#how-a-bug-flows) · [Set it up](#local-setup)
+
+</div>
+
+> **Tracera is decision support, not an oracle.** A generated explanation is not a confirmed root cause, and a generated patch is not a verified fix. Every record says whether it was observed, reported, or inferred, and models only propose. The hosted demo runs investigations as analysis only, because its container has no Docker; the sandbox, apply, commit, push, and pull-request steps are local. See [Hosted and local](#hosted-and-local).
+
+---
 
 ## Live deployment
 
