@@ -18,7 +18,7 @@ Tracera is an evidence-backed engineering workspace that goes from a bug signal 
 [![Meta Muse and SAM](https://img.shields.io/badge/AI-Meta%20Muse%20%2B%20SAM%203.1-0467DF.svg?logo=meta&logoColor=white)](#meta-models-and-the-model-gateway)
 [![Verified only by a sandbox run](https://img.shields.io/badge/verified-only%20by%20a%20sandbox%20run-C2410C.svg)](#reading-the-results-evidence-and-outcomes)
 
-[Live demo](https://tracera-gules.vercel.app) · [Judge login](#live-deployment) · [Film](#walkthrough-video) · [Why we built it](#the-problem) · [How a bug flows](#how-a-bug-flows) · [Set it up](#local-setup)
+[Live demo](https://tracera-gules.vercel.app) · [Judge login](#live-deployment) · [Film](#demo-and-walkthrough) · [Why we built it](#the-problem) · [How a bug flows](#how-a-bug-flows) · [Set it up](#local-setup)
 
 </div>
 
@@ -36,7 +36,7 @@ Tracera is an evidence-backed engineering workspace that goes from a bug signal 
 
 The judging account is a shared email-and-password account with the workspace **member** role, created for reviewers. It already has two registered, indexed repositories: `shop-ui` (Lumen Goods, a small shop whose cart page promises free shipping from $50 but charges $4.99 on an order of exactly $50.00) and `bench-shop`. **Continue with Google** is also on the sign-in page. The API and worker run in one container on Render's free plan in Singapore with a free Render Postgres, behind a Vercel static site that proxies `/api`. The free instance sleeps after 15 minutes without traffic and needs 40 to 50 seconds to wake; the web app wakes it from the browser and retries, and says so on screen. The container has no Docker, so the sandbox stages and applying a patch are **local-only**; the hosted deployment runs investigations as analysis and labels what it cannot do. Model calls draw on a shared daily budget.
 
-## Walkthrough video
+## Demo and walkthrough
 
 **3-minute demo:** [Watch on YouTube](https://youtu.be/Q9dIHQBc9nY)
 
